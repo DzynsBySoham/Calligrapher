@@ -22,16 +22,16 @@ It is a completely static, client-side application. There is no backend, no acco
 
 ## Design direction
 
-The interface uses an ivory-and-ink visual system: warm paper surfaces, deep green primary actions and restrained bronze details. Space Grotesk gives the typography a crafted character while Inter keeps controls and data readable. Softer borders, tonal depth and generous spacing are balanced with quiet staggered entrances and a slowly floating specimen sheet. Product motion respects `prefers-reduced-motion`.
+The interface follows an editorial type-foundry model: neutral paper, black typography, hairline rules and a single vermilion signal color. Instrument Serif provides expressive display letterforms while Inter keeps controls precise. Layout is deliberately flat and grid-led, with no decorative gradients, floating cards or ornamental shadows. The result is closer to a printed specimen book than a generic dashboard.
 
-Boot, project-library, project-route, preview and export states all have shaped skeleton placeholders, so the app communicates structure while local data or font generation is still in progress. These placeholders are decorative to assistive technology; the underlying status is exposed through live regions and `aria-busy`.
+Motion is limited to short opacity and position transitions, with reduced-motion support. Boot, project-library, project-route, preview and export states retain shaped skeleton placeholders so the app communicates structure while local data or font generation is in progress. These placeholders are decorative to assistive technology; the underlying status is exposed through live regions and `aria-busy`.
 
 ## Technology
 
 - Vanilla HTML, CSS and JavaScript (no framework, no build step, no server code).
 - [opentype.js 1.3.4](https://github.com/opentypejs/opentype.js) (vendored in `vendor/`) for TrueType construction and validation.
 - [polygon-clipping 0.15.7](https://github.com/mfogel/polygon-clipping) (vendored in `vendor/`) for robust boolean union of stroke outlines.
-- [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk) for display typography and [Inter](https://fonts.google.com/specimen/Inter) for the interface, both vendored as variable WOFF2 files in `fonts/`.
+- [Instrument Serif](https://fonts.google.com/specimen/Instrument+Serif) for display typography and [Inter](https://fonts.google.com/specimen/Inter) for the interface, vendored as WOFF2 files in `fonts/`.
 
 The libraries and fonts are vendored so the deployed site has no runtime CDN dependency. Font licenses are included beside the WOFF2 files.
 
@@ -81,7 +81,7 @@ js/importer.js          Image upload, crop workspace, auto-detect, import UI
 js/preview.js           FontFace live preview and type specimen
 js/app.js               Router, views, project management, export
 vendor/                 Vendored opentype.js and polygon-clipping
-fonts/                  Vendored Space Grotesk and Inter variable fonts
+fonts/                  Vendored Instrument Serif and Inter fonts
 vercel.json             Static deployment configuration
 ```
 

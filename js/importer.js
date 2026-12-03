@@ -310,11 +310,11 @@
         const g = this.glyphs[ch];
         if (g && g.imported && g.imported.source && g.imported.source.assetId === this.asset.id) {
           const c = g.imported.source.crop;
-          this._drawRect(ctx, c, scale, 'rgba(106, 129, 88, 0.9)', ch, false);
+          this._drawRect(ctx, c, scale, 'rgba(92, 92, 87, 0.85)', ch, false);
         }
       }
-      this.proposals.forEach((p, i) => this._drawRect(ctx, p, scale, 'rgba(160, 110, 55, 0.85)', String(i + 1), true));
-      if (this.crop) this._drawRect(ctx, this.crop, scale, 'rgba(43, 39, 33, 0.95)', this.selectedChar, false, true);
+      this.proposals.forEach((p, i) => this._drawRect(ctx, p, scale, 'rgba(189, 64, 37, 0.9)', String(i + 1), true));
+      if (this.crop) this._drawRect(ctx, this.crop, scale, 'rgba(23, 23, 22, 0.95)', this.selectedChar, false, true);
     }
 
     _drawRect(ctx, c, scale, color, label, dashed, handles) {
@@ -452,10 +452,10 @@
       const line = (y, color) => {
         ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1000, y); ctx.strokeStyle = color; ctx.stroke();
       };
-      line(700, 'rgba(120,100,70,.16)');
-      line(500, 'rgba(120,100,70,.13)');
-      line(0, 'rgba(120,100,70,.4)');
-      line(-200, 'rgba(120,100,70,.16)');
+      line(700, 'rgba(23,23,22,.15)');
+      line(500, 'rgba(23,23,22,.11)');
+      line(0, 'rgba(23,23,22,.34)');
+      line(-200, 'rgba(23,23,22,.15)');
       if (!this.crop || !this.image) return;
       try {
         const contours = NS.glyph.vectorizeCrop(this.image, this.crop, {
@@ -465,7 +465,7 @@
         });
         ctx.beginPath();
         NS.glyph.traceMultiPolygon(ctx, contours);
-        ctx.fillStyle = '#2b2721';
+        ctx.fillStyle = '#171716';
         ctx.fill();
       } catch (err) {
         /* preview is best-effort */
