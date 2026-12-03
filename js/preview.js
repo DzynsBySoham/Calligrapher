@@ -66,7 +66,12 @@
           '</section>' +
           '<section class="preview-stage panel" id="preview-stage">' +
             '<div class="preview-status" id="preview-status"><span class="spinner"></span> Building your typeface…</div>' +
-            '<textarea id="preview-surface" class="preview-surface" rows="5" spellcheck="false" aria-label="Live font preview"></textarea>' +
+            '<div class="preview-frame">' +
+              '<textarea id="preview-surface" class="preview-surface" rows="5" spellcheck="false" aria-label="Live font preview"></textarea>' +
+              '<div class="preview-skeleton" id="preview-skeleton" aria-hidden="true">' +
+                '<span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line"></span>' +
+              '</div>' +
+            '</div>' +
           '</section>' +
           '<section class="panel specimen">' +
             '<div class="specimen-header">' +
@@ -80,6 +85,7 @@
       this.surface = this.container.querySelector('#preview-surface');
       this.surface.value = this.state.text;
       this.statusEl = this.container.querySelector('#preview-status');
+      this.skeletonEl = this.container.querySelector('#preview-skeleton');
       this.specimenEl = this.container.querySelector('.specimen-body');
 
       this.surface.addEventListener('input', () => {
@@ -163,6 +169,7 @@
         this.statusEl.hidden = false;
         this.statusEl.innerHTML = '<span class="spinner"></span> Building your typeface…';
       }
+      if (this.skeletonEl) this.skeletonEl.hidden = false;
       try {
         const { buffer, report } = fontEngine.generateBinary(this.project, this.glyphs);
         const validation = fontEngine.validateBinary(buffer);
@@ -178,6 +185,7 @@
         document.fonts.add(face);
         this.applyTypography();
         if (this.statusEl) this.statusEl.hidden = true;
+        if (this.skeletonEl) this.skeletonEl.hidden = true;
         const coverage = this.container.querySelector('#specimen-coverage');
         if (coverage) coverage.textContent = report.included.length + ' of ' + (report.included.length + report.missing.length) + ' characters drawn · ' + validation.numGlyphs + ' glyphs in file';
         // Re-render specimen so newly drawn characters use the font.
@@ -189,6 +197,7 @@
         }
       } catch (err) {
         if (gen !== this.generation) return;
+        if (this.skeletonEl) this.skeletonEl.hidden = true;
         if (this.statusEl) {
           this.statusEl.hidden = false;
           this.statusEl.textContent = err.message || 'Could not build the preview.';

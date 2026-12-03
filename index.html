@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Calligrapher — Keep their handwriting forever</title>
   <meta name="description" content="Turn a child's handwriting, or any handwriting you love, into a real installable font. Draw, import, preview and download a TrueType typeface — entirely in your browser.">
-  <meta name="theme-color" content="#0b0d13">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d13'/%3E%3Cpath d='M32 10 16 34l16 20 16-20L32 10Z' fill='none' stroke='%238fd3e8' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M32 10v24m0 0-7 5m7-5 7 5' fill='none' stroke='%238fd3e8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#f7f8f5">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f6a52'/%3E%3Cpath d='M32 10 16 34l16 20 16-20L32 10Z' fill='none' stroke='%23f4eee3' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M32 10v24m0 0-7 5m7-5 7 5' fill='none' stroke='%23f4eee3' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/styles.css">
   <script>
     /* If anything fails before the app boots, show a useful message instead
@@ -62,9 +62,34 @@
 </head>
 <body>
   <div id="app">
-    <main class="page">
-      <div class="loading-card">Opening Calligrapher…</div>
-    </main>
+    <div class="boot-shell" aria-busy="true">
+      <header class="site-header">
+        <span class="brand">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 5 12l7 9.5L19 12l-7-9.5Z"/><path d="M12 2.5V12m0 0-3.2 2.4M12 12l3.2 2.4"/></svg>
+          <span>Calligrapher</span>
+        </span>
+        <span class="skeleton" style="width:92px;height:34px;border-radius:9px" aria-hidden="true"></span>
+      </header>
+      <main class="boot-main">
+        <div class="boot-copy" aria-hidden="true">
+          <span class="skeleton skeleton-line"></span>
+          <span class="skeleton skeleton-line"></span>
+          <span class="skeleton skeleton-line"></span>
+          <span class="skeleton skeleton-line"></span>
+          <span class="skeleton skeleton-line"></span>
+          <div class="boot-actions"><span class="skeleton"></span><span class="skeleton"></span></div>
+        </div>
+        <div class="boot-art" aria-hidden="true">
+          <div class="boot-paper">
+            <div class="boot-paper-head"><span class="skeleton"></span><span class="skeleton"></span></div>
+            <div class="boot-paper-grid"><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton"></span></div>
+            <div class="skeleton boot-paper-caption"></div>
+          </div>
+        </div>
+      </main>
+      <p class="boot-status"><span class="spinner small"></span> Preparing your studio…</p>
+      <span class="sr-only" role="status">Opening Calligrapher…</span>
+    </div>
   </div>
   <div id="toast-region" aria-live="polite" aria-atomic="false"></div>
   <div id="modal-root"></div>

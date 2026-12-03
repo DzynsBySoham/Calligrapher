@@ -42,6 +42,56 @@
     check: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>'
   };
 
+  function projectSkeletonCards(count) {
+    const card = '<article class="project-card skeleton-project-card" aria-hidden="true">' +
+      '<div class="skeleton-card">' +
+        '<span class="skeleton skeleton-line short"></span>' +
+        '<span class="skeleton skeleton-line title"></span>' +
+        '<span class="skeleton skeleton-line"></span>' +
+        '<span class="skeleton skeleton-line medium"></span>' +
+        '<span class="skeleton skeleton-line" style="height:4px;margin-top:1.2rem"></span>' +
+        '<span class="skeleton skeleton-line short" style="margin-top:1rem;margin-bottom:0"></span>' +
+      '</div>' +
+    '</article>';
+    return Array.from({ length: count }, () => card).join('');
+  }
+
+  function projectRouteSkeleton(tab) {
+    const sidebar = '<aside class="category-panel" aria-hidden="true">' +
+      '<span class="skeleton skeleton-line short"></span>' +
+      Array.from({ length: 5 }, () => '<span class="skeleton skeleton-line" style="height:38px;margin-bottom:.5rem"></span>').join('') +
+    '</aside>';
+    const blocks = (count, height) => Array.from({ length: count }, () => '<div class="skeleton skeleton-block" style="height:' + height + 'px"></div>').join('');
+    let body;
+    if (tab === 'worksheet') {
+      body = '<div class="worksheet-layout">' + sidebar +
+          '<section class="worksheet-main">' +
+            '<div class="skeleton" style="height:54px;margin-bottom:1.5rem;border-radius:12px"></div>' +
+            '<div class="worksheet-skeleton-grid">' + Array.from({ length: 8 }, () => '<span class="skeleton"></span>').join('') + '</div>' +
+          '</section>' +
+        '</div>';
+    } else if (tab === 'import') {
+      body = '<div class="workspace-intro"><span class="skeleton skeleton-line short"></span><span class="skeleton skeleton-line heading"></span><span class="skeleton skeleton-line medium"></span></div>' +
+        '<div class="import-layout"><div class="import-main">' + blocks(2, 300) + '</div><div class="import-sidebar">' + blocks(2, 180) + '</div></div>';
+    } else if (tab === 'preview') {
+      body = '<div class="workspace-intro"><span class="skeleton skeleton-line short"></span><span class="skeleton skeleton-line heading"></span><span class="skeleton skeleton-line medium"></span></div>' +
+        '<div class="preview-layout"><div class="skeleton skeleton-block" style="height:190px"></div><div class="skeleton skeleton-block" style="height:330px"></div><div class="skeleton skeleton-block" style="height:260px"></div></div>';
+    } else {
+      body = '<div class="workspace-intro"><span class="skeleton skeleton-line short"></span><span class="skeleton skeleton-line heading"></span><span class="skeleton skeleton-line medium"></span></div>' +
+        '<div class="export-layout"><div class="export-main">' + blocks(2, 240) + '</div><div class="export-sidebar">' + blocks(2, 200) + '</div></div>';
+    }
+    return header() +
+      '<div class="project-bar" aria-hidden="true">' +
+        '<div class="project-bar-inner">' +
+          '<span class="skeleton" style="width:70px;height:14px"></span>' +
+          '<div class="project-title"><span class="skeleton skeleton-line" style="width:190px;height:18px;margin:0"></span></div>' +
+          '<span class="skeleton" style="width:110px;height:30px;border-radius:8px"></span>' +
+        '</div>' +
+        '<div class="project-tabs">' + Array.from({ length: 4 }, () => '<span class="skeleton" style="width:78px;height:16px;margin:0 1rem .8rem 0"></span>').join('') + '</div>' +
+      '</div>' +
+      '<main class="workspace" aria-busy="true">' + body + '<p class="sr-only" role="status">Loading project…</p></main>';
+  }
+
   function header() {
     return '<header class="site-header">' +
       '<a class="brand" href="#/" aria-label="Calligrapher home">' + ICONS.nib + '<span>Calligrapher</span></a>' +
@@ -168,7 +218,7 @@
             '<a class="btn btn-primary" href="#/new">New font</a>' +
           '</div>' +
         '</div>' +
-        '<div class="project-grid" id="project-grid"><div class="loading-card">Loading projects…</div></div>' +
+        '<div class="project-grid" id="project-grid" aria-busy="true">' + projectSkeletonCards(6) + '</div>' +
       '</main>' + footer();
 
     const fileInput = document.getElementById('backup-file');
@@ -192,11 +242,16 @@
     try {
       projects = await store.listProjects();
     } catch (err) {
-      document.getElementById('project-grid').innerHTML = '<div class="empty-state"><h2>Could not open local storage</h2><p>' + escapeHtml(err.message) + '</p></div>';
+      const errorGrid = document.getElementById('project-grid');
+      if (errorGrid) {
+        errorGrid.removeAttribute('aria-busy');
+        errorGrid.innerHTML = '<div class="empty-state"><h2>Could not open local storage</h2><p>' + escapeHtml(err.message) + '</p></div>';
+      }
       return;
     }
     const grid = document.getElementById('project-grid');
     if (!grid) return;
+    grid.removeAttribute('aria-busy');
     if (!projects.length) {
       grid.innerHTML =
         '<div class="empty-state">' +
@@ -289,7 +344,9 @@
       e.preventDefault();
       const fd = new FormData(form);
       const submit = form.querySelector('[type=submit]');
+      const submitLabel = submit.innerHTML;
       submit.disabled = true;
+      submit.innerHTML = '<span class="spinner small"></span> Creating…';
       try {
         const project = await store.createProject({
           name: fd.get('name'), creator: fd.get('creator'), description: fd.get('description')
@@ -299,6 +356,7 @@
       } catch (err) {
         showToast(err.message || 'Could not create the project.', 'error');
         submit.disabled = false;
+        submit.innerHTML = submitLabel;
       }
     });
   }
@@ -713,13 +771,20 @@
                 '<label class="field grow"><span>Preview text</span><input type="text" id="export-text" value="' + escapeHtml(exportState.text) + '"></label>' +
                 '<label class="field size-field"><span>Size</span><input type="range" id="export-size" min="24" max="120" value="62"></label>' +
               '</div>' +
-              '<textarea class="export-preview-surface" id="export-preview-surface" rows="4" spellcheck="false" aria-label="Export preview text">' + escapeHtml(exportState.text) + '</textarea>' +
+              '<div class="preview-frame export-preview-frame">' +
+                '<textarea class="export-preview-surface" id="export-preview-surface" rows="4" spellcheck="false" aria-label="Export preview text">' + escapeHtml(exportState.text) + '</textarea>' +
+                '<div class="preview-skeleton" id="export-preview-skeleton" aria-hidden="true">' +
+                  '<span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line"></span>' +
+                '</div>' +
+              '</div>' +
               '<p class="hint" id="export-preview-note">Building preview…</p>' +
             '</section>' +
             '<section class="panel coverage-panel">' +
               '<div class="coverage-header"><div><p class="eyebrow">Coverage</p><h3>Character report</h3></div>' +
                 '<p class="coverage-summary" id="coverage-summary">Checking…</p></div>' +
-              '<div id="coverage-body"></div>' +
+              '<div id="coverage-body"><div class="coverage-skeleton" aria-hidden="true">' +
+                Array.from({ length: 4 }, () => '<div class="coverage-skeleton-row"><span class="skeleton skeleton-line medium"></span><span class="skeleton skeleton-line short"></span></div>').join('') +
+              '</div></div>' +
             '</section>' +
           '</div>' +
           '<aside class="export-sidebar">' +
@@ -811,6 +876,9 @@
     if (!st || !document.getElementById('export-validation')) return;
     const validationEl = document.getElementById('export-validation');
     const downloadBtn = document.getElementById('download-ttf');
+    const previewSkeleton = document.getElementById('export-preview-skeleton');
+    if (previewSkeleton) previewSkeleton.hidden = false;
+    renderCoverageSkeleton();
     validationEl.className = 'validation';
     validationEl.innerHTML = '<span class="spinner small"></span> Building and validating font…';
     downloadBtn.disabled = true;
@@ -830,15 +898,27 @@
       downloadBtn.disabled = false;
       renderCoverage(report);
       await updateExportPreviewFont(buffer);
+      if (previewSkeleton) previewSkeleton.hidden = true;
     } catch (err) {
       st.buffer = null;
       validationEl.className = 'validation invalid';
       validationEl.textContent = err.message || 'The font could not be generated yet.';
       downloadBtn.disabled = true;
       renderCoverage(null);
+      if (previewSkeleton) previewSkeleton.hidden = true;
       const note = document.getElementById('export-preview-note');
       if (note) note.textContent = 'Add characters in the worksheet to see a preview.';
     }
+  }
+
+  function renderCoverageSkeleton() {
+    const body = document.getElementById('coverage-body');
+    const summary = document.getElementById('coverage-summary');
+    if (summary) summary.textContent = 'Building character report…';
+    if (!body) return;
+    body.innerHTML = '<div class="coverage-skeleton" aria-hidden="true">' +
+      Array.from({ length: 4 }, () => '<div class="coverage-skeleton-row"><span class="skeleton skeleton-line medium"></span><span class="skeleton skeleton-line short"></span></div>').join('') +
+    '</div>';
   }
 
   function renderCoverage(report) {
@@ -935,6 +1015,7 @@
     if (projectMatch) {
       const id = decodeURIComponent(projectMatch[1]);
       const tab = projectMatch[2] || 'worksheet';
+      appEl.innerHTML = projectRouteSkeleton(tab);
       let project;
       try {
         project = await store.getProject(id);
