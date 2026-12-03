@@ -1009,6 +1009,7 @@
   global.addEventListener('hashchange', route);
 
   route();
+  if (appEl) appEl.setAttribute('data-booted', 'true');
 })(typeof window !== 'undefined' ? window : globalThis);
 
 if (typeof module !== 'undefined' && module.exports) {
