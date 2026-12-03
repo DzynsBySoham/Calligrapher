@@ -889,7 +889,7 @@
       document.fonts.add(face);
       const surface = document.getElementById('export-preview-surface');
       const note = document.getElementById('export-preview-note');
-      if (surface) surface.style.fontFamily = '"' + family + '", "Iowan Old Style", Georgia, serif';
+      if (surface) surface.style.fontFamily = '"' + family + '", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
       if (note) note.textContent = 'This preview uses the exact font file you will download.';
     } catch (err) {
       const note = document.getElementById('export-preview-note');

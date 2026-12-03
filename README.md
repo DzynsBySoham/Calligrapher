@@ -25,8 +25,9 @@ It is a completely static, client-side application. There is no backend, no acco
 - Vanilla HTML, CSS and JavaScript (no framework, no build step, no server code).
 - [opentype.js 1.3.4](https://github.com/opentypejs/opentype.js) (vendored in `vendor/`) for TrueType construction and validation.
 - [polygon-clipping 0.15.7](https://github.com/mfogel/polygon-clipping) (vendored in `vendor/`) for robust boolean union of stroke outlines.
+- [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk) for display typography and [Inter](https://fonts.google.com/specimen/Inter) for the interface, both vendored as variable WOFF2 files in `fonts/`.
 
-Both libraries are vendored so the deployed site has no runtime CDN dependency.
+The libraries and fonts are vendored so the deployed site has no runtime CDN dependency. Font licenses are included beside the WOFF2 files.
 
 ## Running locally
 
@@ -74,6 +75,7 @@ js/importer.js          Image upload, crop workspace, auto-detect, import UI
 js/preview.js           FontFace live preview and type specimen
 js/app.js               Router, views, project management, export
 vendor/                 Vendored opentype.js and polygon-clipping
+fonts/                  Vendored Space Grotesk and Inter variable fonts
 vercel.json             Static deployment configuration
 ```
 
