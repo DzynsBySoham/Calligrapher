@@ -120,14 +120,22 @@
         this.canvas.height = h;
       }
       this.pixelSize = Math.min(w, h);
+      this.pixelOffsetX = (w - this.pixelSize) / 2;
+      this.pixelOffsetY = (h - this.pixelSize) / 2;
       this.dirty = true;
       this.requestRender();
     }
 
     toLogical(clientX, clientY) {
       const rect = this.canvas.getBoundingClientRect();
-      const x = ((clientX - rect.left) / rect.width) * LOGICAL;
-      const y = TOP - ((clientY - rect.top) / rect.height) * LOGICAL;
+      // The em is square. Fit it inside the canvas and centre it, exactly as
+      // render() does, so pointer input and visible ink share one transform.
+      const side = Math.max(1, Math.min(rect.width, rect.height));
+      const offsetX = (rect.width - side) / 2;
+      const offsetY = (rect.height - side) / 2;
+      const scale = side / LOGICAL;
+      const x = (clientX - rect.left - offsetX) / scale;
+      const y = TOP - (clientY - rect.top - offsetY) / scale;
       return [x, y];
     }
 
@@ -314,10 +322,13 @@
       const ctx = this.ctx;
       const size = this.pixelSize || Math.min(this.canvas.width, this.canvas.height);
       const dprScale = size / LOGICAL;
+      const offsetX = this.pixelOffsetX || 0;
+      const offsetY = this.pixelOffsetY || 0;
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-      // Map font space (ascender 800 at top, descender -200 at bottom) to the canvas.
-      ctx.setTransform(dprScale, 0, 0, -dprScale, 0, dprScale * TOP);
+      // Map font space (ascender 800 at top, descender -200 at bottom) into
+      // the same centred square used by toLogical().
+      ctx.setTransform(dprScale, 0, 0, -dprScale, offsetX, offsetY + dprScale * TOP);
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
 

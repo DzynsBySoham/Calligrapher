@@ -567,9 +567,9 @@ h3 { font-size: 1.25rem; letter-spacing: -.02em; }
   background: var(--sheet);
   text-align: left;
   cursor: pointer;
-  transition: border-color .2s, transform .25s var(--ease), box-shadow .25s;
+  transition: border-color .2s, box-shadow .25s;
 }
-.glyph-tile:hover { z-index: 2; border-color: var(--blue); transform: translateY(-3px); box-shadow: 0 8px 18px rgba(29,70,216,.12); }
+.glyph-tile:hover { z-index: 2; border-color: var(--blue); box-shadow: 0 8px 18px rgba(29,70,216,.12); }
 .glyph-tile.complete { border-color: var(--line-blue); }
 .glyph-tile.complete .tile-state { color: var(--success); }
 .tile-canvas-wrap { position: relative; aspect-ratio: 1; display: grid; place-items: center; background-color: white; background-image: linear-gradient(rgba(29,70,216,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(29,70,216,.06) 1px, transparent 1px); background-size: 18px 18px; border-bottom: 1px solid var(--line); }
@@ -1076,6 +1076,34 @@ h3 { font-size: 1.25rem; letter-spacing: -.02em; }
   .category-item .progress-line { width: 100%; }
 }
 
-/* One restrained transition per route, rather than animating every section. */
+/* A route fades without moving any drawing surface under the pointer. */
 .home-main, .page, .workspace, .project-bar, .site-footer { animation: view-in .42s var(--ease) both; }
-@keyframes view-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes view-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* Focus mode keeps the em square itself as the visible writing surface. */
+.focus-modal .focus-canvas-wrap {
+  flex: 0 1 auto;
+  align-self: center;
+  width: min(100%, calc(100dvh - 225px));
+  height: auto;
+  min-height: 0;
+  max-height: 100%;
+  aspect-ratio: 1;
+}
+
+/* Keep tile backing stores visually square; the canvas element's intrinsic
+   width/height attributes otherwise introduce a sub-pixel aspect mismatch. */
+.tile-canvas-wrap canvas {
+  justify-self: stretch;
+  align-self: stretch;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  aspect-ratio: 1 / 1;
+}
+
+/* Reserve room for the save-state label so pointer-down never moves a tile. */
+.save-state { min-width: 82px; justify-content: flex-end; }
+@media (max-width: 760px) {
+  .save-state { min-width: 72px; }
+}
