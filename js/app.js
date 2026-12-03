@@ -93,16 +93,26 @@
   }
 
   function brandMark() {
-    return '<span class="brand-mark" aria-hidden="true">C</span><span>Calligrapher</span>';
+    return '<span class="brand-mark" aria-hidden="true">C</span><span class="brand-word">Calligrapher</span>';
   }
 
   function header() {
+    const hash = (global.location && global.location.hash) || '#/';
+    const libraryActive = hash.indexOf('#/projects') === 0 || hash.indexOf('#/p/') === 0;
+    const newActive = hash.indexOf('#/new') === 0;
     return '<header class="site-header">' +
       '<a class="brand" href="#/" aria-label="Calligrapher home">' + brandMark() + '</a>' +
       '<nav class="site-nav" aria-label="Main navigation">' +
-        '<a href="#/projects">Projects</a>' +
-        '<a class="btn btn-primary btn-sm" href="#/new">New typeface</a>' +
+        '<a class="rail-link' + (libraryActive ? ' active' : '') + '" href="#/projects"' + (libraryActive ? ' aria-current="page"' : '') + '>' +
+          '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20v-4"/></svg>' +
+          '<span>Library</span>' +
+        '</a>' +
+        '<a class="rail-link rail-new' + (newActive ? ' active' : '') + '" href="#/new"' + (newActive ? ' aria-current="page"' : '') + '>' +
+          '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>' +
+          '<span>New</span>' +
+        '</a>' +
       '</nav>' +
+      '<span class="rail-status">On-device</span>' +
     '</header>';
   }
 
@@ -159,58 +169,91 @@
   function renderHome() {
     const lastId = store.getPrefs().lastProjectId;
     appEl.innerHTML = header() +
-      '<main>' +
+      '<main class="home-main">' +
         '<section class="hero">' +
-          '<div class="hero-copy">' +
-            '<p class="eyebrow">Personal type foundry / No. 01</p>' +
-            '<h1>Handwriting,<br><em>set in type.</em></h1>' +
-            '<p class="lede">Draw or import the writing you love. Turn it into a genuine TrueType font you can use, share and keep.</p>' +
+          '<div class="hero-heading">' +
+            '<p class="kicker">A font from your own hand</p>' +
+            '<h1>Keep the hand<br>in the words.</h1>' +
+          '</div>' +
+          '<div class="hero-aside">' +
+            '<p class="hero-lede">Draw the alphabet once. Use it anywhere. Calligrapher turns real handwriting into a working TrueType font, without sending a single stroke away.</p>' +
             '<div class="hero-actions">' +
-              '<a class="btn btn-primary btn-lg" href="#/new">Start a typeface ' + ICONS.arrow + '</a>' +
-              '<a class="btn btn-ghost btn-lg" href="#/projects">Open library</a>' +
+              '<a class="btn btn-primary btn-lg" href="#/new">Draw your alphabet ' + ICONS.arrow + '</a>' +
+              '<a class="btn btn-secondary btn-lg" href="#/projects">Open your library</a>' +
             '</div>' +
-            (lastId ? '<p class="hero-continue"><a href="#/p/' + lastId + '/worksheet" id="continue-last">Continue your latest project →</a></p>' : '') +
-            '<p class="hero-note">Local-first · No account · TTF export</p>' +
-          '</div>' +
-          '<div class="hero-art" aria-hidden="true">' +
-            '<div class="hero-specimen">' +
-              '<div class="hero-specimen-head"><span>Calligrapher specimen</span><span>001 / A—Z</span></div>' +
-              '<div class="hero-glyphs">' +
-                '<span class="hero-glyph">A</span>' +
-                '<span class="hero-glyph italic">a</span>' +
-                '<span class="hero-glyph small-glyph">g</span>' +
-                '<span class="hero-glyph small-glyph">&amp;</span>' +
-              '</div>' +
-              '<div class="hero-specimen-foot"><span>Drawn by hand</span><span>1000 units / em</span></div>' +
-            '</div>' +
+            (lastId ? '<p class="hero-continue"><a href="#/p/' + lastId + '/worksheet" id="continue-last">Continue your latest typeface →</a></p>' : '') +
+            '<p class="hero-note">Mouse, touch and stylus supported</p>' +
           '</div>' +
         '</section>' +
-        '<section class="steps">' +
-          '<div class="section-heading">' +
-            '<div><p class="eyebrow">Process / 01—03</p><h2>From hand to keyboard.</h2></div>' +
-            '<p>A focused set of tools for collecting letterforms, checking the result and exporting a working font.</p>' +
+        '<section class="glyph-lab" aria-label="Interactive letterform demonstration">' +
+          '<div class="lab-toolbar" role="group" aria-label="Letterform state">' +
+            '<button class="lab-tool active" data-demo-mode="stroke">Stroke</button>' +
+            '<button class="lab-tool" data-demo-mode="outline">Outline</button>' +
+            '<button class="lab-tool" data-demo-mode="type">Type</button>' +
+            '<button class="lab-replay" id="demo-replay">Replay</button>' +
           '</div>' +
-          '<div class="steps-grid">' +
-            '<article class="step"><span class="step-number">01 / COLLECT</span><h3>Draw or import</h3><p>Use the guided worksheet with a mouse, finger or stylus. Photograph an existing handwritten sheet and trace each character.</p></article>' +
-            '<article class="step"><span class="step-number">02 / REFINE</span><h3>Preview the voice</h3><p>Every stroke becomes a vector outline. Type with the result, adjust the metrics and see the complete character set take shape.</p></article>' +
-            '<article class="step"><span class="step-number">03 / EXPORT</span><h3>Install and use</h3><p>Download a real .ttf file with Unicode mappings, spacing and family metadata. Use it in documents, design tools and print.</p></article>' +
+          '<div class="glyph-stage" id="glyph-stage" data-mode="stroke">' +
+            '<span class="stage-label stage-label-top">x-height</span>' +
+            '<span class="stage-label stage-label-bottom">baseline</span>' +
+            '<svg viewBox="0 0 500 500" role="img" aria-label="A handwritten letter A shown as a stroke, a vector outline, or a font glyph">' +
+              '<g class="glyph-guides" aria-hidden="true">' +
+                '<line x1="52" y1="104" x2="448" y2="104"/>' +
+                '<line x1="52" y1="246" x2="448" y2="246"/>' +
+                '<line class="baseline" x1="52" y1="388" x2="448" y2="388"/>' +
+                '<line x1="52" y1="440" x2="448" y2="440"/>' +
+              '</g>' +
+              '<path class="demo-layer demo-stroke" pathLength="1" d="M105 380 L245 95 L390 380 M165 270 H330"/>' +
+              '<path class="demo-layer demo-outline" fill-rule="evenodd" d="M245 70 L420 400 H338 L296 300 H194 L152 400 H64 Z M215 250 H275 L245 170 Z"/>' +
+              '<text class="demo-layer demo-type" x="250" y="378" text-anchor="middle">A</text>' +
+            '</svg>' +
           '</div>' +
+          '<aside class="lab-notes">' +
+            '<p class="lab-note-title">One letter.<br>Three states.</p>' +
+            '<p>Draw a stroke, inspect the outline, then type with the result. The same geometry follows every step.</p>' +
+            '<a class="lab-link" href="#/new">Make your own letter ' + ICONS.arrow + '</a>' +
+          '</aside>' +
         '</section>' +
-        '<section class="feature-band">' +
-          '<div class="feature-copy">' +
-            '<p class="eyebrow">Output / TrueType</p>' +
-            '<h2>Not a filter. A real font.</h2>' +
-            '<p>Calligrapher builds an installable font from your original outlines. Your drawings stay in this browser, and every project can be backed up as a portable file.</p>' +
-            '<a class="text-link" href="#/new">Create a typeface ' + ICONS.arrow + '</a>' +
+        '<section class="type-trial" aria-labelledby="type-trial-title">' +
+          '<div class="type-trial-copy">' +
+            '<p class="kicker">Try the sample hand</p>' +
+            '<h2 id="type-trial-title">Type a little.</h2>' +
+            '<label class="sr-only" for="demo-type-input">Text for the sample handwriting preview</label>' +
+            '<input id="demo-type-input" type="text" value="Your handwriting, your voice." maxlength="80" autocomplete="off">' +
           '</div>' +
-          '<ul class="feature-list">' +
-            '<li>Pressure-sensitive drawing with stylus support</li>' +
-            '<li>Automatic local saving in your browser</li>' +
-            '<li>Photo and scan import with manual crop control</li>' +
-            '<li>Portable project backup and restore</li>' +
-          '</ul>' +
+          '<output class="sample-output" id="demo-type-output" for="demo-type-input">Your handwriting, your voice.</output>' +
         '</section>' +
       '</main>' + footer();
+    bindHomeDemo();
+  }
+
+  function bindHomeDemo() {
+    const stage = document.getElementById('glyph-stage');
+    if (!stage) return;
+    const buttons = Array.from(document.querySelectorAll('[data-demo-mode]'));
+    const replay = () => {
+      stage.classList.remove('is-drawing');
+      void stage.offsetWidth;
+      stage.classList.add('is-drawing');
+    };
+    const setMode = (mode) => {
+      stage.dataset.mode = mode;
+      buttons.forEach((btn) => {
+        const active = btn.dataset.demoMode === mode;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      if (mode === 'stroke') replay();
+    };
+    buttons.forEach((btn) => {
+      btn.setAttribute('aria-pressed', btn.classList.contains('active') ? 'true' : 'false');
+      btn.addEventListener('click', () => setMode(btn.dataset.demoMode));
+    });
+    const replayBtn = document.getElementById('demo-replay');
+    if (replayBtn) replayBtn.addEventListener('click', () => { setMode('stroke'); replay(); });
+    const input = document.getElementById('demo-type-input');
+    const output = document.getElementById('demo-type-output');
+    if (input && output) input.addEventListener('input', () => { output.textContent = input.value || 'Write something here.'; });
+    replay();
   }
 
   /* ---------------- projects ---------------- */
@@ -276,7 +319,7 @@
       const pct = Math.round((done / ALL_CHARS.length) * 100);
       return '<article class="project-card" data-id="' + p.id + '">' +
         '<a class="project-card-main" href="#/p/' + p.id + '/worksheet">' +
-          '<span class="project-index">' + String(i + 1).padStart(2, '0') + '</span>' +
+          '<span class="project-glyph" aria-hidden="true">' + escapeHtml((p.name || 'A').trim().charAt(0).toUpperCase() || 'A') + '</span>' +
           '<div class="project-heading">' +
             '<p class="eyebrow">' + (p.creator ? 'For ' + escapeHtml(p.creator) : 'Personal typeface') + '</p>' +
             '<h2>' + escapeHtml(p.name) + '</h2>' +
@@ -337,7 +380,7 @@
     appEl.innerHTML = header() +
       '<main class="page narrow-page">' +
         '<div class="new-layout">' +
-          '<div class="page-heading"><p class="eyebrow">New project / 01</p><h1>Start with a name.</h1>' +
+          '<div class="page-heading"><p class="eyebrow">New typeface</p><h1>Start with a name.</h1>' +
             '<p class="lede">Name the typeface and, if you like, the person behind the handwriting. Everything else can change later.</p></div>' +
           '<form class="panel form-panel" id="new-project-form">' +
             '<label class="field"><span>Font name <em>required</em></span>' +
@@ -984,7 +1027,7 @@
       document.fonts.add(face);
       const surface = document.getElementById('export-preview-surface');
       const note = document.getElementById('export-preview-note');
-      if (surface) surface.style.fontFamily = '"' + family + '", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+      if (surface) surface.style.fontFamily = '"' + family + '", "Lexend", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
       if (note) note.textContent = 'This preview uses the exact font file you will download.';
     } catch (err) {
       const note = document.getElementById('export-preview-note');

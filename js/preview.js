@@ -160,7 +160,7 @@
       this.surface.style.lineHeight = this.state.lineHeight;
       this.surface.style.textAlign = this.state.align;
       this.surface.classList.toggle('dark', this.state.dark);
-      this.surface.style.fontFamily = '"' + this.fontFamily + '", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+      this.surface.style.fontFamily = '"' + this.fontFamily + '", "Lexend", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
     }
 
     async refresh() {
@@ -192,7 +192,7 @@
         if (this.specimenEl) {
           this.specimenEl.innerHTML = this._specimenMarkup();
           this.specimenEl.querySelectorAll('.specimen-glyph').forEach((el) => {
-            el.style.fontFamily = '"' + this.fontFamily + '", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+            el.style.fontFamily = '"' + this.fontFamily + '", "Lexend", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
           });
         }
       } catch (err) {
