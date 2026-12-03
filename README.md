@@ -19,19 +19,22 @@ It is a completely static, client-side application. There is no backend, no acco
 - **Live preview** — the exact generated font is loaded through the FontFace API. Edit text, size, letter spacing, line height, alignment and light/dark background. A full specimen shows every character and highlights missing ones.
 - **Export** — coverage report by category, clickable missing-character links back to the worksheet, metadata controls, character scale/baseline adjustment, a validated download button and project backups.
 - **Project management** — multiple projects, rename, reopen, delete, automatic persistence, JSON backup export and backup import.
+- **Interactive introduction** — a working stroke → outline → type demonstration explains the product on the home page, followed by an editable sample-hand type tester.
 
 ## Design direction
 
-The interface follows an editorial type-foundry model: neutral paper, black typography, hairline rules and a single vermilion signal color. Instrument Serif provides expressive display letterforms while Inter keeps controls precise. Layout is deliberately flat and grid-led, with no decorative gradients, floating cards or ornamental shadows. The result is closer to a printed specimen book than a generic dashboard.
+The interface is a **blue-ink glyph workbench**. Cobalt ink, drafting-paper neutrals, baselines, x-height guides and graph-paper geometry come from the act of constructing letters. Bricolage Grotesque drives display type and controls, Lexend handles reading text, and Caveat appears only as a sample hand. A persistent ink rail anchors the desktop layout; on small screens it becomes a compact top bar. The home page is built around the product itself: an interactive stroke-to-outline demonstration and a real type tester replace a conventional marketing hero and feature-card grid.
 
-Motion is limited to short opacity and position transitions, with reduced-motion support. Boot, project-library, project-route, preview and export states retain shaped skeleton placeholders so the app communicates structure while local data or font generation is in progress. These placeholders are decorative to assistive technology; the underlying status is exposed through live regions and `aria-busy`.
+The visual decisions, token roles and anti-pattern review are recorded in [`DESIGN.md`](DESIGN.md).
+
+Motion explains construction: the demonstration draws a stroke, resolves it into an outline and sets it as type. Interface transitions stay short and positional, with reduced-motion support. Boot, project-library, project-route, preview and export states retain shaped skeleton placeholders so the app communicates structure while local data or font generation is in progress. These placeholders are decorative to assistive technology; the underlying status is exposed through live regions and `aria-busy`.
 
 ## Technology
 
 - Vanilla HTML, CSS and JavaScript (no framework, no build step, no server code).
 - [opentype.js 1.3.4](https://github.com/opentypejs/opentype.js) (vendored in `vendor/`) for TrueType construction and validation.
 - [polygon-clipping 0.15.7](https://github.com/mfogel/polygon-clipping) (vendored in `vendor/`) for robust boolean union of stroke outlines.
-- [Instrument Serif](https://fonts.google.com/specimen/Instrument+Serif) for display typography and [Inter](https://fonts.google.com/specimen/Inter) for the interface, vendored as WOFF2 files in `fonts/`.
+- [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque), [Lexend](https://fonts.google.com/specimen/Lexend) and [Caveat](https://fonts.google.com/specimen/Caveat), vendored as WOFF2 files in `fonts/`.
 
 The libraries and fonts are vendored so the deployed site has no runtime CDN dependency. Font licenses are included beside the WOFF2 files.
 
@@ -81,7 +84,7 @@ js/importer.js          Image upload, crop workspace, auto-detect, import UI
 js/preview.js           FontFace live preview and type specimen
 js/app.js               Router, views, project management, export
 vendor/                 Vendored opentype.js and polygon-clipping
-fonts/                  Vendored Instrument Serif and Inter fonts
+fonts/                  Vendored Bricolage Grotesque, Lexend and Caveat fonts
 vercel.json             Static deployment configuration
 ```
 
