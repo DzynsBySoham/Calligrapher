@@ -29,9 +29,10 @@ Corners are mostly square or 2–3px. Shadows are reserved for overlays and rais
 
 ## Composition
 
-- A persistent cobalt navigation rail anchors desktop; it becomes a compact top bar on small screens.
+- A persistent cobalt navigation rail anchors desktop with a custom calligraphic swash **C** monogram; compact mobile headers and the footer use the paired calligraphic **Calligrapher** wordmark.
 - The home page moves from a direct statement to the working glyph bench and then to an editable type trial.
 - Project cards are specimen drawers: a large handwritten initial, character coverage and file actions.
+- Worksheet glyph tiles are non-drawable previews so page scrolling and incidental touch never leave stray marks; selecting a character opens its dedicated full focus frame for drawing.
 - Workspaces use the actual tools and glyph grids as their visual content.
 - Blue always means action, selection, construction geometry or ink. It is not a decorative wash.
 
