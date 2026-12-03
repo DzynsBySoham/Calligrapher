@@ -66,7 +66,7 @@
     if (tab === 'worksheet') {
       body = '<div class="worksheet-layout">' + sidebar +
           '<section class="worksheet-main">' +
-            '<div class="skeleton" style="height:54px;margin-bottom:1.5rem;border-radius:12px"></div>' +
+            '<div class="skeleton" style="height:54px;margin-bottom:1.5rem;border-radius:0"></div>' +
             '<div class="worksheet-skeleton-grid">' + Array.from({ length: 8 }, () => '<span class="skeleton"></span>').join('') + '</div>' +
           '</section>' +
         '</div>';
@@ -85,19 +85,23 @@
         '<div class="project-bar-inner">' +
           '<span class="skeleton" style="width:70px;height:14px"></span>' +
           '<div class="project-title"><span class="skeleton skeleton-line" style="width:190px;height:18px;margin:0"></span></div>' +
-          '<span class="skeleton" style="width:110px;height:30px;border-radius:8px"></span>' +
+          '<span class="skeleton" style="width:110px;height:30px;border-radius:0"></span>' +
         '</div>' +
         '<div class="project-tabs">' + Array.from({ length: 4 }, () => '<span class="skeleton" style="width:78px;height:16px;margin:0 1rem .8rem 0"></span>').join('') + '</div>' +
       '</div>' +
       '<main class="workspace" aria-busy="true">' + body + '<p class="sr-only" role="status">Loading project…</p></main>';
   }
 
+  function brandMark() {
+    return '<span class="brand-mark" aria-hidden="true">C</span><span>Calligrapher</span>';
+  }
+
   function header() {
     return '<header class="site-header">' +
-      '<a class="brand" href="#/" aria-label="Calligrapher home">' + ICONS.nib + '<span>Calligrapher</span></a>' +
+      '<a class="brand" href="#/" aria-label="Calligrapher home">' + brandMark() + '</a>' +
       '<nav class="site-nav" aria-label="Main navigation">' +
         '<a href="#/projects">Projects</a>' +
-        '<a class="btn btn-primary btn-sm" href="#/new">Create a font</a>' +
+        '<a class="btn btn-primary btn-sm" href="#/new">New typeface</a>' +
       '</nav>' +
     '</header>';
   }
@@ -105,9 +109,9 @@
   function footer() {
     return '<footer class="site-footer">' +
       '<div class="footer-inner">' +
-        '<a class="brand small" href="#/" tabindex="-1">' + ICONS.nib + '<span>Calligrapher</span></a>' +
-        '<p>Handwriting, preserved. Made for the people whose writing you never want to lose.</p>' +
-        '<p class="footer-meta">Private by design — your drawings never leave this browser.</p>' +
+        '<a class="brand small" href="#/" tabindex="-1">' + brandMark() + '</a>' +
+        '<p>A personal type foundry for the handwriting you want to keep.</p>' +
+        '<p class="footer-meta">Local by default · No account · No uploads</p>' +
       '</div>' +
     '</footer>';
   }
@@ -158,49 +162,52 @@
       '<main>' +
         '<section class="hero">' +
           '<div class="hero-copy">' +
-            '<p class="eyebrow">A keepsake typeface</p>' +
-            '<h1>Some things are worth keeping <em>forever.</em></h1>' +
-            '<p class="lede">Turn the handwriting you love into a font you can keep, share and use anywhere.</p>' +
+            '<p class="eyebrow">Personal type foundry / No. 01</p>' +
+            '<h1>Handwriting,<br><em>set in type.</em></h1>' +
+            '<p class="lede">Draw or import the writing you love. Turn it into a genuine TrueType font you can use, share and keep.</p>' +
             '<div class="hero-actions">' +
-              '<a class="btn btn-primary btn-lg" href="#/new">Create your first font ' + ICONS.arrow + '</a>' +
-              '<a class="btn btn-ghost btn-lg" href="#/projects">Continue a project</a>' +
+              '<a class="btn btn-primary btn-lg" href="#/new">Start a typeface ' + ICONS.arrow + '</a>' +
+              '<a class="btn btn-ghost btn-lg" href="#/projects">Open library</a>' +
             '</div>' +
-            (lastId ? '<p class="hero-continue"><a href="#/p/' + lastId + '/worksheet" id="continue-last">Pick up where you left off →</a></p>' : '') +
-            '<p class="hero-note">No account · No uploads · Your originals stay on your device</p>' +
+            (lastId ? '<p class="hero-continue"><a href="#/p/' + lastId + '/worksheet" id="continue-last">Continue your latest project →</a></p>' : '') +
+            '<p class="hero-note">Local-first · No account · TTF export</p>' +
           '</div>' +
           '<div class="hero-art" aria-hidden="true">' +
-            '<div class="worksheet-card">' +
-              '<div class="worksheet-card-head"><span>My letters</span><span>A a B b</span></div>' +
-              '<div class="worksheet-grid">' +
-                '<div class="worksheet-cell"><span class="guide"></span><span class="hand">A</span></div>' +
-                '<div class="worksheet-cell"><span class="guide"></span><span class="hand">a</span></div>' +
-                '<div class="worksheet-cell"><span class="guide"></span><span class="hand">g</span></div>' +
-                '<div class="worksheet-cell"><span class="guide"></span><span class="hand">&amp;</span></div>' +
+            '<div class="hero-specimen">' +
+              '<div class="hero-specimen-head"><span>Calligrapher specimen</span><span>001 / A—Z</span></div>' +
+              '<div class="hero-glyphs">' +
+                '<span class="hero-glyph">A</span>' +
+                '<span class="hero-glyph italic">a</span>' +
+                '<span class="hero-glyph small-glyph">g</span>' +
+                '<span class="hero-glyph small-glyph">&amp;</span>' +
               '</div>' +
-              '<div class="worksheet-caption">drawn slowly, kept forever</div>' +
+              '<div class="hero-specimen-foot"><span>Drawn by hand</span><span>1000 units / em</span></div>' +
             '</div>' +
           '</div>' +
         '</section>' +
         '<section class="steps">' +
-          '<div class="section-heading"><p class="eyebrow">How it works</p><h2>From their hand to your keyboard.</h2></div>' +
+          '<div class="section-heading">' +
+            '<div><p class="eyebrow">Process / 01—03</p><h2>From hand to keyboard.</h2></div>' +
+            '<p>A focused set of tools for collecting letterforms, checking the result and exporting a working font.</p>' +
+          '</div>' +
           '<div class="steps-grid">' +
-            '<article class="step"><span class="step-number">01</span><h3>Collect the letters</h3><p>Draw each character on a calm, guided worksheet — with a mouse, finger or Apple Pencil. Or import a photo of a handwritten sheet.</p></article>' +
-            '<article class="step"><span class="step-number">02</span><h3>Watch it become a font</h3><p>Every stroke is converted into smooth vector outlines. Type a few words and see the handwriting come alive as you work.</p></article>' +
-            '<article class="step"><span class="step-number">03</span><h3>Keep it forever</h3><p>Download a real TrueType font file. Install it on your computer and use it in Word, Photoshop, cards, books and anywhere else.</p></article>' +
+            '<article class="step"><span class="step-number">01 / COLLECT</span><h3>Draw or import</h3><p>Use the guided worksheet with a mouse, finger or stylus. Photograph an existing handwritten sheet and trace each character.</p></article>' +
+            '<article class="step"><span class="step-number">02 / REFINE</span><h3>Preview the voice</h3><p>Every stroke becomes a vector outline. Type with the result, adjust the metrics and see the complete character set take shape.</p></article>' +
+            '<article class="step"><span class="step-number">03 / EXPORT</span><h3>Install and use</h3><p>Download a real .ttf file with Unicode mappings, spacing and family metadata. Use it in documents, design tools and print.</p></article>' +
           '</div>' +
         '</section>' +
         '<section class="feature-band">' +
           '<div class="feature-copy">' +
-            '<p class="eyebrow">Made to be used</p>' +
-            '<h2>A real font file, not a filter.</h2>' +
-            '<p>Calligrapher builds a genuine, installable .ttf with your characters, spacing and family name. The original strokes are preserved exactly as they were drawn.</p>' +
-            '<a class="text-link" href="#/new">Start your collection ' + ICONS.arrow + '</a>' +
+            '<p class="eyebrow">Output / TrueType</p>' +
+            '<h2>Not a filter. A real font.</h2>' +
+            '<p>Calligrapher builds an installable font from your original outlines. Your drawings stay in this browser, and every project can be backed up as a portable file.</p>' +
+            '<a class="text-link" href="#/new">Create a typeface ' + ICONS.arrow + '</a>' +
           '</div>' +
           '<ul class="feature-list">' +
             '<li>Pressure-sensitive drawing with stylus support</li>' +
             '<li>Automatic local saving in your browser</li>' +
             '<li>Photo and scan import with manual crop control</li>' +
-            '<li>Project backups you can move between devices</li>' +
+            '<li>Portable project backup and restore</li>' +
           '</ul>' +
         '</section>' +
       '</main>' + footer();
@@ -211,7 +218,7 @@
   async function renderProjects() {
     appEl.innerHTML = header() +
       '<main class="page projects-page">' +
-        '<div class="page-heading"><div><p class="eyebrow">Your library</p><h1>Font projects</h1></div>' +
+        '<div class="page-heading"><div><p class="eyebrow">Library / Local projects</p><h1>Your typefaces</h1></div>' +
           '<div class="heading-actions">' +
             '<button class="btn btn-ghost" id="import-backup">Import backup</button>' +
             '<input type="file" id="backup-file" accept="application/json,.json" hidden>' +
@@ -255,10 +262,10 @@
     if (!projects.length) {
       grid.innerHTML =
         '<div class="empty-state">' +
-          '<div class="empty-mark">' + ICONS.nib + '</div>' +
-          '<h2>No fonts yet</h2>' +
-          '<p>Create your first project and start collecting letters. Everything is saved automatically in this browser.</p>' +
-          '<a class="btn btn-primary" href="#/new">Create your first font</a>' +
+          '<div class="empty-mark" aria-hidden="true">Aa</div>' +
+          '<h2>Your library is empty.</h2>' +
+          '<p>Create a typeface and start collecting letters. Your work is saved automatically in this browser.</p>' +
+          '<a class="btn btn-primary" href="#/new">Start a typeface</a>' +
         '</div>';
       return;
     }
@@ -269,11 +276,17 @@
       const pct = Math.round((done / ALL_CHARS.length) * 100);
       return '<article class="project-card" data-id="' + p.id + '">' +
         '<a class="project-card-main" href="#/p/' + p.id + '/worksheet">' +
-          '<p class="eyebrow">' + (p.creator ? 'For ' + escapeHtml(p.creator) : 'Font project') + '</p>' +
-          '<h2>' + escapeHtml(p.name) + '</h2>' +
-          '<p class="project-description">' + escapeHtml(p.description || 'A personal handwriting collection.') + '</p>' +
-          '<div class="progress-line"><span style="width:' + pct + '%"></span></div>' +
-          '<p class="project-meta">' + done + ' / ' + ALL_CHARS.length + ' characters · Edited ' + escapeHtml(formatDate(p.updatedAt)) + '</p>' +
+          '<span class="project-index">' + String(i + 1).padStart(2, '0') + '</span>' +
+          '<div class="project-heading">' +
+            '<p class="eyebrow">' + (p.creator ? 'For ' + escapeHtml(p.creator) : 'Personal typeface') + '</p>' +
+            '<h2>' + escapeHtml(p.name) + '</h2>' +
+            '<p class="project-description">' + escapeHtml(p.description || 'A personal handwriting collection.') + '</p>' +
+          '</div>' +
+          '<div class="project-stats">' +
+            '<span class="project-glyph-count">' + done + ' / ' + ALL_CHARS.length + ' characters</span>' +
+            '<div class="progress-line"><span style="width:' + pct + '%"></span></div>' +
+            '<p class="project-meta">Edited ' + escapeHtml(formatDate(p.updatedAt)) + '</p>' +
+          '</div>' +
         '</a>' +
         '<div class="project-card-actions">' +
           '<a class="btn btn-ghost btn-sm" href="#/p/' + p.id + '/worksheet">Open</a>' +
@@ -323,20 +336,22 @@
   function renderNewProject() {
     appEl.innerHTML = header() +
       '<main class="page narrow-page">' +
-        '<div class="page-heading centered"><p class="eyebrow">Begin a keepsake</p><h1>Create a new font</h1>' +
-          '<p class="lede">Give the project a name. You can change it later.</p></div>' +
-        '<form class="panel form-panel" id="new-project-form">' +
-          '<label class="field"><span>Font name <em>required</em></span>' +
-            '<input type="text" name="name" required maxlength="60" placeholder="e.g. Maya’s Handwriting" autocomplete="off"></label>' +
-          '<label class="field"><span>Creator or child’s name <em>optional</em></span>' +
-            '<input type="text" name="creator" maxlength="60" placeholder="e.g. Maya" autocomplete="off"></label>' +
-          '<label class="field"><span>Project description <em>optional</em></span>' +
-            '<textarea name="description" rows="3" maxlength="240" placeholder="A few words about whose writing this is and why you are keeping it."></textarea></label>' +
-          '<div class="form-actions">' +
-            '<a class="btn btn-ghost" href="#/projects">Cancel</a>' +
-            '<button class="btn btn-primary btn-lg" type="submit">Create & start drawing ' + ICONS.arrow + '</button>' +
-          '</div>' +
-        '</form>' +
+        '<div class="new-layout">' +
+          '<div class="page-heading"><p class="eyebrow">New project / 01</p><h1>Start with a name.</h1>' +
+            '<p class="lede">Name the typeface and, if you like, the person behind the handwriting. Everything else can change later.</p></div>' +
+          '<form class="panel form-panel" id="new-project-form">' +
+            '<label class="field"><span>Font name <em>required</em></span>' +
+              '<input type="text" name="name" required maxlength="60" placeholder="Maya’s Handwriting" autocomplete="off"></label>' +
+            '<label class="field"><span>Creator or child’s name <em>optional</em></span>' +
+              '<input type="text" name="creator" maxlength="60" placeholder="Maya" autocomplete="off"></label>' +
+            '<label class="field"><span>Project description <em>optional</em></span>' +
+              '<textarea name="description" rows="3" maxlength="240" placeholder="A short note about this collection."></textarea></label>' +
+            '<div class="form-actions">' +
+              '<a class="btn btn-ghost" href="#/projects">Cancel</a>' +
+              '<button class="btn btn-primary btn-lg" type="submit">Create & start drawing ' + ICONS.arrow + '</button>' +
+            '</div>' +
+          '</form>' +
+        '</div>' +
       '</main>' + footer();
 
     const form = document.getElementById('new-project-form');

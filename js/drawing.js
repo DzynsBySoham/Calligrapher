@@ -332,7 +332,7 @@
         ctx.beginPath();
         ctx.arc(this.hoverPoint[0], this.hoverPoint[1], this.eraserSize / 2, 0, Math.PI * 2);
         ctx.lineWidth = 2 / dprScale;
-        ctx.strokeStyle = 'rgba(60, 52, 40, 0.55)';
+        ctx.strokeStyle = 'rgba(23, 23, 22, 0.5)';
         ctx.setLineDash([8 / dprScale, 8 / dprScale]);
         ctx.stroke();
         ctx.restore();
@@ -349,17 +349,17 @@
         ctx.setLineDash(dash ? dash.map((d) => d / dprScale) : []);
         ctx.stroke();
       };
-      line(FONT_METRICS.capHeight, 'rgba(120, 100, 70, 0.16)', [3, 9]);
-      line(FONT_METRICS.xHeight, 'rgba(120, 100, 70, 0.13)', [2, 11]);
-      line(0, 'rgba(120, 100, 70, 0.34)');
-      line(FONT_METRICS.descender, 'rgba(120, 100, 70, 0.16)', [3, 9]);
+      line(FONT_METRICS.capHeight, 'rgba(23, 23, 22, 0.15)', [3, 9]);
+      line(FONT_METRICS.xHeight, 'rgba(23, 23, 22, 0.11)', [2, 11]);
+      line(0, 'rgba(23, 23, 22, 0.32)');
+      line(FONT_METRICS.descender, 'rgba(23, 23, 22, 0.15)', [3, 9]);
       ctx.setLineDash([]);
       // Centre line and writing box.
       ctx.beginPath();
       ctx.moveTo(LOGICAL / 2, BOTTOM);
       ctx.lineTo(LOGICAL / 2, TOP);
       ctx.lineWidth = 1 / dprScale;
-      ctx.strokeStyle = 'rgba(120, 100, 70, 0.08)';
+      ctx.strokeStyle = 'rgba(23, 23, 22, 0.07)';
       ctx.stroke();
       if (!this.compact) {
         ctx.strokeRect(0, BOTTOM, LOGICAL, LOGICAL);
@@ -370,7 +370,7 @@
       ctx.save();
       ctx.translate(LOGICAL / 2, 0);
       ctx.scale(1, -1);
-      ctx.fillStyle = this.compact ? 'rgba(70, 60, 45, 0.085)' : 'rgba(70, 60, 45, 0.075)';
+      ctx.fillStyle = this.compact ? 'rgba(23, 23, 22, 0.07)' : 'rgba(23, 23, 22, 0.065)';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'alphabetic';
       const size = this.referenceChar.length > 1 ? 560 : 760;
@@ -383,8 +383,8 @@
       if (!this.glyph) return;
       const strokes = (this.glyph.strokes || []).slice();
       if (this.currentStroke) strokes.push(this.currentStroke);
-      ctx.fillStyle = '#2b2721';
-      ctx.strokeStyle = '#2b2721';
+      ctx.fillStyle = '#171716';
+      ctx.strokeStyle = '#171716';
       for (const stroke of strokes) {
         const pts = stroke.points || [];
         if (!pts.length) continue;
