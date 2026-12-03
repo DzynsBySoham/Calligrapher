@@ -8,10 +8,51 @@
   <meta name="theme-color" content="#f6f2ea">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2328241e'/%3E%3Cpath d='M32 10 16 34l16 20 16-20L32 10Z' fill='none' stroke='%23f6f2ea' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M32 10v24m0 0-7 5m7-5 7 5' fill='none' stroke='%23f6f2ea' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/styles.css">
+  <script>
+    /* If anything fails before the app boots, show a useful message instead
+       of leaving the loading placeholder on screen. */
+    (function () {
+      function showBootError(detail) {
+        var app = document.getElementById('app');
+        if (!app || app.getAttribute('data-booted') === 'true') return;
+        app.innerHTML = '';
+        var main = document.createElement('main');
+        main.className = 'page';
+        var box = document.createElement('div');
+        box.className = 'empty-state';
+        var title = document.createElement('h1');
+        title.textContent = 'Calligrapher could not start';
+        var text = document.createElement('p');
+        text.textContent = 'Please reload the page. If the problem continues, try a current version of Chrome, Safari, Firefox or Edge.';
+        var detailEl = document.createElement('p');
+        detailEl.className = 'hint';
+        detailEl.textContent = detail || '';
+        var reload = document.createElement('button');
+        reload.className = 'btn btn-primary';
+        reload.textContent = 'Reload';
+        reload.onclick = function () { window.location.reload(); };
+        box.appendChild(title);
+        box.appendChild(text);
+        if (detail) box.appendChild(detailEl);
+        box.appendChild(reload);
+        main.appendChild(box);
+        app.appendChild(main);
+      }
+      window.addEventListener('error', function (event) {
+        if (event && event.message) showBootError(event.message);
+        else showBootError('A required script could not be loaded.');
+      }, true);
+      window.addEventListener('unhandledrejection', function (event) {
+        var reason = event && event.reason;
+        showBootError(reason && reason.message ? reason.message : 'An unexpected startup error occurred.');
+      });
+    })();
+  </script>
   <script defer src="vendor/opentype.min.js"></script>
   <script defer src="vendor/polygon-clipping.umd.min.js"></script>
   <script defer src="js/utils.js"></script>
   <script defer src="js/charset.js"></script>
+  <script defer src="js/store.js"></script>
   <script defer src="js/glyph.js"></script>
   <script defer src="js/font.js"></script>
   <script defer src="js/drawing.js"></script>
