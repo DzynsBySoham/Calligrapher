@@ -20,6 +20,12 @@ It is a completely static, client-side application. There is no backend, no acco
 - **Export** — coverage report by category, clickable missing-character links back to the worksheet, metadata controls, character scale/baseline adjustment, a validated download button and project backups.
 - **Project management** — multiple projects, rename, reopen, delete, automatic persistence, JSON backup export and backup import.
 
+## Design direction
+
+The interface uses an ivory-and-ink visual system: warm paper surfaces, deep green primary actions and restrained bronze details. Space Grotesk gives the typography a crafted character while Inter keeps controls and data readable. Softer borders, tonal depth and generous spacing are balanced with quiet staggered entrances and a slowly floating specimen sheet. Product motion respects `prefers-reduced-motion`.
+
+Boot, project-library, project-route, preview and export states all have shaped skeleton placeholders, so the app communicates structure while local data or font generation is still in progress. These placeholders are decorative to assistive technology; the underlying status is exposed through live regions and `aria-busy`.
+
 ## Technology
 
 - Vanilla HTML, CSS and JavaScript (no framework, no build step, no server code).
