@@ -30,6 +30,7 @@
       this.showReference = options.showReference !== false;
       this.showGuides = options.showGuides !== false;
       this.compact = !!options.compact;
+      this.interactive = options.interactive !== false;
       this.onChange = options.onChange || function () {};
       this.onActivate = options.onActivate || function () {};
       this.onStrokeEnd = options.onStrokeEnd || function () {};
@@ -58,6 +59,13 @@
 
     _bind() {
       const c = this.canvas;
+      c.dataset.interactive = this.interactive ? 'true' : 'false';
+      if (!this.interactive) {
+        // Worksheet tiles are previews. Let the browser own touch scrolling;
+        // drawing is enabled only on the dedicated focus surface.
+        c.style.touchAction = 'auto';
+        return;
+      }
       c.style.touchAction = 'none';
       this._onDown = this._onPointerDown.bind(this);
       this._onMove = this._onPointerMove.bind(this);
@@ -75,6 +83,7 @@
       this.destroyed = true;
       if (this.resizeObserver) this.resizeObserver.disconnect();
       if (this.rafId) cancelAnimationFrame(this.rafId);
+      if (!this.interactive) return;
       const c = this.canvas;
       c.removeEventListener('pointerdown', this._onDown);
       c.removeEventListener('pointermove', this._onMove);
@@ -99,7 +108,7 @@
 
     setTool(tool) {
       this.tool = tool;
-      this.canvas.style.cursor = tool === 'eraser' ? 'none' : 'crosshair';
+      if (this.interactive) this.canvas.style.cursor = tool === 'eraser' ? 'none' : 'crosshair';
       this.dirty = true;
       this.requestRender();
     }
@@ -152,6 +161,7 @@
     }
 
     _onPointerDown(e) {
+      if (!this.interactive) return;
       if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
       if (this.pointerId !== null) return;
       e.preventDefault();
@@ -174,6 +184,7 @@
     }
 
     _onPointerMove(e) {
+      if (!this.interactive) return;
       const p = this.toLogical(e.clientX, e.clientY);
       this.hoverPoint = p;
       if (this.pointerId !== e.pointerId) {
@@ -192,6 +203,7 @@
     }
 
     _onPointerUp(e) {
+      if (!this.interactive) return;
       if (this.pointerId !== e.pointerId) return;
       try { this.canvas.releasePointerCapture(e.pointerId); } catch (err) { /* ignore */ }
       this.pointerId = null;
